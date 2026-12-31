@@ -153,7 +153,7 @@
   <p>
     This specification extends the original N-Quads syntax, as defined in [[[N-QUADS]]] [[N-QUADS]],
     to support the new features introduced by [[[RDF12-CONCEPTS]]] [[RDF12-CONCEPTS]].
-    This extension is fully backward compatible.
+    See <a href="#changes-12" class="sectionRef"></a> for details on backward compatibility.
   </p>
 
 </section>
@@ -1208,14 +1208,13 @@
   <p>
     This specification extends the original N-Quads syntax, as defined in [[[N-QUADS]]] [[N-QUADS]],
     to support the new features introduced by [[[RDF12-CONCEPTS]]] [[RDF12-CONCEPTS]].
-    This extension is fully backward compatible:
-    any document complying with the old version complies with the new version, and parses to the same graph.
-    Furthermore, any document complying with the new version and containing only RDF 1.1 features is also compliant with the older version
-    (with the exception of the `VERSION` directive; see <a href="#sec-version"></a>).
-    Finally, none of the new syntactic constructs are valid in the old syntax.
-    This means that any N-Quads document using RDF 1.2 features does not
-    comply with the previous version of this specification and cannot be
-    interpreted as a different graph under it.
+    An RDF 1.1 N-Quads document that follows the
+    <a href="#bnode-compatibility">corrected syntax for blank node identifiers</a>
+    also conforms to RDF 1.2 N-Quads and parses to the same dataset.
+    An RDF 1.2 N-Quads document that uses only RDF 1.1 features also conforms to
+    RDF 1.1 N-Quads unless it includes a <a href="#sec-version"><code>VERSION</code> directive</a>.
+    The RDF 1.1 grammar excludes the new syntax, so a document that uses RDF 1.2 features
+    cannot be interpreted as a different dataset under RDF 1.1.
   </p>
 
   <p>More specifically, the following changes have been made:</p>
@@ -1239,6 +1238,10 @@
       included "`:`" in N-Triples and N-Quads, but not in Turtle nor TriG.
       <a href="#grammar-production-PN_CHARS_U"><code>PN_CHARS_U</code></a> is a component
       of <a href="#grammar-production-BLANK_NODE_LABEL"><code>BLANK_NODE_LABEL</code></a>.</li>
+    <li id="bnode-compatibility">The published RDF 1.1 grammar allowed blank node identifiers
+      such as <code>_:a:b</code>. RDF 1.2 excludes colons after the
+      <a href="#cp-underscore-colon"><code>_:</code></a> prefix
+      (see <a href="https://www.w3.org/2001/sw/wiki/RDF1.1_Errata#erratum_30">RDF 1.1 erratum 30</a>).</li>
     <li>Adds support for <a data-cite="RDF12-CONCEPTS#dfn-triple-term">triple terms</a>
       as described in <a href="#triple-terms" class="sectionRef"></a>
       with updates to <a href="#sec-parsing-terms" class="sectionRef"></a>.</li>
