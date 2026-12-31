@@ -919,7 +919,8 @@
             and either a <a data-cite="RDF12-CONCEPTS#dfn-language-tag">language tag</a>
             with optional <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>
             from <a href="#handle-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a>
-            or a <a data-cite="RDF12-CONCEPTS#dfn-datatype-iri">datatype IRI</a> of <code>iri</code>,
+            or a <a data-cite="RDF12-CONCEPTS#dfn-datatype-iri">datatype IRI</a>
+            from <a href="#handle-IRIREF" class="type IRI"><code>IRIREF</code></a>,
             depending on which rule matched the input.
             If the <a href="#grammar-production-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a> rule matched,
             the <a data-cite="RDF12-CONCEPTS#dfn-language-tag">language tag</a>
@@ -1247,6 +1248,8 @@
     <li>Changes the `LANGTAG` terminal production to
       <a href="#grammar-production-LANG_DIR" class="type langDir"><code>LANG_DIR</code></a> to include
       an optional <a data-cite="RDF12-CONCEPTS#dfn-base-direction">initial text direction</a>.</li>
+    <li>Corrected the reference to <code>IRIREF</code> in the
+      <a href="#handle-literal">literal constructor</a>.</li>
     <li>Added <a href="#sec-version"></a> and parser
      state to announce the RDF version
      associated with the input document.</li>
