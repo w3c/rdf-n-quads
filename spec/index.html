@@ -439,7 +439,8 @@
       <code>subject</code>,
       <code>predicate</code>, 
       <code>object</code>,
-      and <code>graphLabel</code>,
+      <code>graphLabel</code>,
+      and the terminal <a href="#cp-double-lt-paren"><code>&lt;&lt;(</code></a>,
       any of which MUST be a single <a href="#cp-space"><code title="space">space</code></a>.</li>
      <li>A Canonical N-Quads document MUST NOT include a
       <a href="#grammar-production-versionDirective"><code>VERSION</code></a> directive.</li>
@@ -1242,6 +1243,8 @@
     <li>Adds support for <a data-cite="RDF12-CONCEPTS#dfn-triple-term">triple terms</a>
       as described in <a href="#triple-terms" class="sectionRef"></a>
       with updates to <a href="#sec-parsing-terms" class="sectionRef"></a>.</li>
+    <li>Specified the <a href="#c14n-ws-tests">single space after <code>&lt;&lt;(</code></a>
+      in Canonical N-Quads.</li>
     <li>Separated <a href="#security"></a> from <a href="#sec-mediatype"></a>
       and updated language.</li>
     <li>Changes the `LANGTAG` terminal production to
