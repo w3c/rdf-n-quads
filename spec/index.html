@@ -573,6 +573,10 @@
     <a data-cite="I18N-GLOSSARY#dfn-surrogate" class="lint-ignore">surrogate code points</a>,
     range <code class="codepoint">U+D800</code> to <code class="codepoint">U+DFFF</code>.</p>
 
+  <p id="utf8-bom">Documents SHOULD NOT start with a byte order mark (<code class="codepoint">U+FEFF</code>).
+    A parser MAY ignore a leading byte order mark before applying the grammar
+    (see <a href="https://www.rfc-editor.org/rfc/rfc3629.html#section-6">section 6 of RFC 3629</a>).</p>
+
   <section id="sec-grammar-ws">
     <h3>White Space</h3>
 
@@ -1223,6 +1227,7 @@
     <li>N-Quads is now described as an extension of N-Triples [[RDF12-N-TRIPLES]].</li>
     <li>Add <a href="#canonical-nquads" class="sectionRef"></a> to define the canonical form of N-Quads.</li>
     <li>Better align the use of white space and comments with [[RDF12-TURTLE]].</li>
+    <li>Added <a href="#utf8-bom">guidance on the use of a leading UTF-8 byte order mark</a>.</li>
     <li>Removed language about white space use between terminals that would otherwise
       be (mis-)recognized, is this can't happen in N-Triples.</li>
     <li>Clarify the use of <a>blank lines</a>, including those composed of white space
